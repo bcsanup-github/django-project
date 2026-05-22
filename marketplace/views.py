@@ -1,8 +1,8 @@
-# marketplace/views.py
+
 from django.shortcuts import render, redirect
 from django.contrib.auth import login, logout, authenticate
 from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
-from .models import Job  # <-- 1. Added this import so Job works!
+from .models import Job  
 
 def job_feed(request):
     query = request.GET.get('search')
@@ -16,7 +16,7 @@ def job_feed(request):
 def register_view(request):
     if request.method == 'POST':
         form = UserCreationForm(request.POST)
-        if form.is_valid():  # <-- 2. Fixed the typo here!
+        if form.is_valid():  
             user = form.save()
             login(request, user)
             return redirect('job_feed')
